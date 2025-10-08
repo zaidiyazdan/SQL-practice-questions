@@ -1,0 +1,33 @@
+drop table customer_orders;
+
+CREATE TABLE customer_orders (
+    order_id INTEGER,
+    customer_id INTEGER,
+    order_date TEXT,
+    order_amount INTEGER
+);
+
+INSERT INTO customer_orders (order_id, customer_id, order_date, order_amount) VALUES
+    (1, 100, '2022-01-01', 2000),
+    (2, 200, '2022-01-01', 2500),
+    (3, 300, '2022-01-01', 2100),
+    (4, 100, '2022-01-02', 2000),
+    (5, 400, '2022-01-02', 2200),
+    (6, 500, '2022-01-02', 2700),
+    (7, 100, '2022-01-03', 3000),
+    (8, 400, '2022-01-03', 1000),
+    (9, 600, '2022-01-03', 3000);
+
+-- for each day find the repeated and new customer_orders
+
+with min_order as (
+    select customer_id,min(order_date) as order_date from customer_orders
+    group by customer_id
+)select o.order_date , sum(case when o.order_date = mo.order_date then 1 else 0 end) as new_customer_count , count(1) - sum(case when o.order_date = mo.order_date then 1 else 0 end) as old_customer_count  from customer_orders o
+inner join min_order mo 
+on mo.customer_id = o.customer_id
+group by o.order_date;
+
+I will be giving you the code like above you have to make me notes in md format with the question , sample table made in and the expected output , then there should be explaination of the solution in easy and human like format and then there should be the query itself .
+
+i also want before the answer query there should be some steps explaining the solution point by point also remeber for future prompt ,now give me notes for the above query too. remember this for all the upcoming prompts 
